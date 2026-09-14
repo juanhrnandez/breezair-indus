@@ -63,6 +63,12 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/nom-015-stps-condiciones-termicas/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/aviso-de-privacidad/`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
