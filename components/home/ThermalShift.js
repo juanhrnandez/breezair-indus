@@ -136,7 +136,7 @@ export default function ThermalShift() {
         </div>
 
         {/* Escena */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[56%] lg:inset-0 lg:h-full">
+        <div aria-hidden="true" className="absolute inset-x-0 top-[6%] h-[56%] lg:inset-0 lg:h-full">
           {sceneOn && <ThermalCanvas progress={p} className="bz-scene-in absolute inset-0" />}
         </div>
 
@@ -192,7 +192,7 @@ export default function ThermalShift() {
           </div>
 
           {/* ── Lectura de temperatura ─────────────────────────────────── */}
-          <div className="pointer-events-none absolute right-4 top-20 rounded-2xl bg-[#05090F]/70 p-3 text-right lg:right-[var(--spacing-container)] backdrop-blur-md lg:bottom-20 lg:top-auto lg:p-5">
+          <div className="pointer-events-none absolute right-4 top-20 rounded-2xl p-3 text-right lg:right-[var(--spacing-container)] lg:bg-[#05090F]/70 lg:backdrop-blur-md lg:bottom-20 lg:top-auto lg:p-5">
             <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-slate-400">Zona de trabajo</p>
             <p className="mt-1 flex items-baseline justify-end gap-1 font-display font-bold leading-none tabular">
               <motion.span style={{ color: tempColor }} className="text-[clamp(2.25rem,7vw,6rem)]">

@@ -399,11 +399,11 @@ export default function ThermalCanvas({ progress, className = '' }) {
       renderer.setSize(w, h, false);
       const aspect = w / h;
       // Alto de vista suficiente para que la nave entera quepa a cualquier ancho
-      view.half = aspect < 1 ? 12.5 / aspect : aspect < 1.5 ? 10.4 : 9.4;
+      // En vertical la nave se agranda y se centra: se acepta que los extremos se corten
+      view.half = aspect < 1 ? 8.9 / aspect : aspect < 1.5 ? 10.4 : 9.4;
       view.shift = aspect >= 1.2 ? 0.26 : 0;
-      // En vertical la lectura ocupa la esquina derecha: la nave se corre a la izquierda
-      view.tx = aspect < 1 ? 2.2 : 0.4;
-      view.ty = aspect < 1 ? 1.2 : 3.1;
+      view.tx = aspect < 1 ? 0 : 0.4;
+      view.ty = aspect < 1 ? 1.5 : 3.1;
       target.set(view.tx, view.ty, 0);
       camera.top = view.half;
       camera.bottom = -view.half;
