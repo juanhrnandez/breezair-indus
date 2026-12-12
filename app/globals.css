@@ -929,3 +929,136 @@ input[type="checkbox"]:focus {
   box-shadow: 0 8px 32px rgba(255, 255, 255, 0.2);
 }
 
+
+/* ============================================
+   🌬️ PORTADA — HERO DE FLUJO DE AIRE Y SECCIONES NUEVAS
+   Animaciones de entrada en CSS puro: corren aunque el JavaScript tarde,
+   y el estado final es el estado sin animación (nada queda oculto).
+   ============================================ */
+
+/* Grano fotográfico: quita el aspecto de render plano al fondo oscuro */
+.bz-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Titular: cada línea sube desde una máscara… */
+.bz-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+.bz-line-inner {
+  display: inline-block;
+}
+
+/* …y se «enfría»: entra naranja incandescente y termina en blanco o cian */
+.bz-cooldown {
+  background-image: linear-gradient(100deg, #ffffff 0%, #ffffff 38%, #ffd08a 50%, #ff7a3d 62%, #ff4a17 100%);
+  background-size: 280% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    bz-line-up 1.1s cubic-bezier(0.22, 1, 0.36, 1) both,
+    bz-cool 2.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.bz-cooldown-chill {
+  background-image: linear-gradient(100deg, #5fd3eb 0%, #a8f0ff 38%, #ffd08a 50%, #ff7a3d 62%, #ff4a17 100%);
+}
+
+@keyframes bz-line-up {
+  from { transform: translateY(105%); }
+  to   { transform: translateY(0); }
+}
+@keyframes bz-cool {
+  from { background-position: 100% 0; }
+  to   { background-position: 0% 0; }
+}
+
+.bz-rise {
+  animation: bz-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes bz-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bz-scene-in {
+  animation: bz-fade 1.6s ease-out both;
+}
+@keyframes bz-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Las etiquetas 3D usan transform para su posición: la entrada va por opacidad */
+.bz-label {
+  animation: bz-fade 0.8s ease-out both;
+}
+
+.bz-scrollcue {
+  animation: bz-scrollcue 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes bz-scrollcue {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+/* Marquesina de clientes */
+.bz-marquee {
+  display: flex;
+  width: max-content;
+  animation: bz-marquee 38s linear infinite;
+}
+.bz-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes bz-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Flujo continuo en los diagramas SVG */
+.bz-dash {
+  stroke-dasharray: 6 14;
+  animation: bz-dash 1.2s linear infinite;
+}
+@keyframes bz-dash {
+  to { stroke-dashoffset: -20; }
+}
+
+.bz-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bz-spin 1.4s linear infinite;
+}
+@keyframes bz-spin {
+  to { transform: rotate(360deg); }
+}
+
+.bz-drip {
+  animation: bz-drip 1.6s cubic-bezier(0.55, 0, 1, 0.45) infinite;
+}
+@keyframes bz-drip {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateY(150px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bz-cooldown,
+  .bz-rise,
+  .bz-scene-in,
+  .bz-label {
+    animation: none !important;
+  }
+  .bz-marquee,
+  .bz-dash,
+  .bz-spin,
+  .bz-drip,
+  .bz-scrollcue {
+    animation: none !important;
+  }
+}

@@ -25,6 +25,7 @@ export default function Footer() {
       links: [
         { name: 'Todos los productos', href: '/productos' },
         { name: 'Breezair TBSI', href: '/productos/tbsi-series' },
+        { name: 'Modelo TBSI 580', href: '/productos/tbsi-series/tbsi-580' },
         { name: 'Breezair EXS', href: '/productos/exs-series' },
         { name: 'Breezair Icon', href: '/productos/icon-series' },
         { name: 'Soluciones a medida', href: '/productos/custom-solutions' }
@@ -76,6 +77,7 @@ export default function Footer() {
       title: 'Recursos',
       links: [
         { name: 'Evaporativo vs aire acondicionado', href: '/enfriamiento-evaporativo-vs-aire-acondicionado' },
+        { name: 'NOM-015-STPS: condiciones térmicas', href: '/nom-015-stps-condiciones-termicas' },
         { name: 'Blog técnico', href: '/blog' },
         { name: 'Eficiencia energética', href: '/blog/eficiencia-energetica-breezair-mexico-2024' },
         { name: 'Guía de mantenimiento', href: '/blog/guia-mantenimiento-sistemas-breezair-mexico' },
@@ -83,6 +85,25 @@ export default function Footer() {
       ]
     }
   }
+
+  // Landings a posicionar (plan SEO dic-2026): texto ancla con la consulta que
+  // se quiere ganar, apuntando sólo a páginas que ya existen. Cuando se publiquen
+  // las landings nuevas del plan (aire acondicionado industrial, bodegas, aire
+  // lavado…) se agregan aquí y se retira la que quede duplicada.
+  const landings = [
+    { name: 'Aire acondicionado industrial vs. evaporativo', href: '/enfriamiento-evaporativo-vs-aire-acondicionado' },
+    { name: 'Climatización de naves industriales', href: '/soluciones/naves-industriales' },
+    { name: 'Climatización de bodegas y almacenes', href: '/soluciones/centros-de-distribucion' },
+    { name: 'Enfriadores evaporativos industriales', href: '/productos' },
+    { name: 'Breezair TBSI 580', href: '/productos/tbsi-series/tbsi-580' },
+    { name: 'NOM-015-STPS y estrés térmico (TGBH)', href: '/nom-015-stps-condiciones-termicas' },
+    { name: 'Climatización para plantas de alimentos', href: '/soluciones/industria-alimentaria' },
+    { name: 'Renovaciones de aire en una nave', href: '/blog/renovaciones-de-aire-nave-industrial-como-calcular' },
+    { name: 'Climatización industrial en Monterrey', href: '/cobertura/monterrey-y-noreste' },
+    { name: 'Climatización industrial en el Bajío', href: '/cobertura/bajio' },
+    { name: 'Enfriamiento evaporativo vs. nebulización', href: '/blog/enfriamiento-evaporativo-vs-nebulizacion-misting' },
+    { name: 'Calculadora de ahorro energético', href: '/#calculadora' },
+  ]
 
   return (
     <footer className="bg-[#0A121C] text-white relative overflow-hidden">
@@ -210,6 +231,27 @@ export default function Footer() {
         </div>
 
         
+
+        {/* Landings principales */}
+        <nav aria-labelledby="footer-landings" className="border-t border-white/10">
+          <div className="container mx-auto px-4 py-10 sm:px-6 lg:px-8">
+            <h2 id="footer-landings" className="mb-5 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5FD3EB]">
+              Lo más consultado
+            </h2>
+            <ul className="flex flex-wrap gap-2.5">
+              {landings.map((l) => (
+                <li key={l.name}>
+                  <Link
+                    href={l.href}
+                    className="inline-flex rounded-full border border-white/12 px-4 py-2 text-sm text-slate-300 transition-colors hover:border-[#5FD3EB] hover:text-white"
+                  >
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
 
         {/* Bottom Bar */}
         <div className="border-t border-white/10">
