@@ -87,6 +87,7 @@ ${posts.map((p) => `- [${p.title}](${BASE}/blog/${p.slug}/): ${p.summary}`).join
 
 - [Catálogo completo](${BASE}/productos/)
 - [Breezair TBSI](${BASE}/productos/tbsi-series/) — alta capacidad, naves de gran volumen
+- [Breezair TBSI 580](${BASE}/productos/tbsi-series/tbsi-580/) — modelo base de la serie: ficha, usos y cotización
 - [Breezair EXS](${BASE}/productos/exs-series/) — modular, requisitos especiales
 - [Breezair Icon](${BASE}/productos/icon-series/) — compacto, espacios medianos
 - [Soluciones a medida](${BASE}/productos/custom-solutions/)

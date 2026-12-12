@@ -81,7 +81,6 @@ const products = [
     certifications: ['ISO 14001', 'ENERGY STAR', 'ASHRAE 62.1', 'NOM-020-ENER'],
     warranty: '5 años extendida',
     installation: 'Profesional especializada incluida',
-    priceRange: 'USD $35,000 - $85,000'
   },
   {
     id: 'exs-series',
@@ -111,7 +110,6 @@ const products = [
     certifications: ['ISO 9001', 'ENERGY STAR', 'LEED Platinum', 'FDA Compliant'],
     warranty: '3 años estándar + 2 años opcional',
     installation: 'Simplificada con soporte técnico',
-    priceRange: 'USD $25,000 - $65,000'
   },
   {
     id: 'icon-series',
@@ -142,7 +140,6 @@ const products = [
     certifications: ['ISO 14644', 'GMP Certified', 'CE Marking', 'UL Listed'],
     warranty: '7 años premium',
     installation: 'Auto-instalable con guía técnica',
-    priceRange: 'USD $15,000 - $45,000'
   },
   {
     id: 'custom-solutions',
@@ -173,7 +170,6 @@ const products = [
     certifications: ['Por definir según aplicación', 'Validación FDA', 'Certificación ATEX', 'Normas militares'],
     warranty: 'Hasta 10 años según proyecto',
     installation: 'Ingeniería completa incluida',
-    priceRange: 'Cotización según proyecto'
   }
 ];
 
@@ -272,58 +268,6 @@ export default async function ProductosPage() {
         "manufacturer": {
           "@type": "Organization",
           "name": "CG International"
-        },
-        "offers": {
-          "@type": "Offer",
-          "priceCurrency": "USD",
-          "price": "0",
-          "priceSpecification": {
-            "@type": "PriceSpecification",
-            "price": "0",
-            "priceCurrency": "USD",
-            "valueAddedTaxIncluded": true
-          },
-          "availability": "https://schema.org/InStock",
-          "seller": {
-            "@type": "Organization",
-            "name": "Breezair Industrial México"
-          },
-          "priceValidUntil": "2025-12-31",
-          "category": "Cotización bajo solicitud",
-          "shippingDetails": {
-            "@type": "OfferShippingDetails",
-            "shippingRate": {
-              "@type": "MonetaryAmount",
-              "value": "0",
-              "currency": "USD"
-            },
-            "deliveryTime": {
-              "@type": "ShippingDeliveryTime",
-              "businessDays": {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
-              },
-              "cutoffTime": "14:00",
-              "handlingTime": {
-                "@type": "QuantitativeValue",
-                "minValue": 2,
-                "maxValue": 5,
-                "unitCode": "DAY"
-              }
-            },
-            "shippingDestination": {
-              "@type": "DefinedRegion",
-              "addressCountry": "MX"
-            }
-          },
-          "hasMerchantReturnPolicy": {
-            "@type": "MerchantReturnPolicy",
-            "applicableCountry": "MX",
-            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-            "merchantReturnDays": 30,
-            "returnMethod": "https://schema.org/ReturnByMail",
-            "returnFees": "https://schema.org/FreeReturn"
-          }
         },
         "additionalProperty": [
           {

@@ -27,6 +27,8 @@ const products = [
     id: 'tbsi-series',
     title: 'Breezair TBSI Series',
     shortTitle: 'TBSI',
+    metaTitle: 'Breezair TBSI: enfriador industrial',
+    metaDescription: 'Serie Breezair TBSI: enfriador evaporativo axial para naves, bodegas y fábricas. Distribuidor oficial en México. Cotiza y dimensiona sin costo.',
     summary: 'Equipo de alta capacidad para naves industriales de gran volumen, con la mayor eficiencia de la gama.',
     description: 'La serie TBSI representa la cumbre de la tecnología de enfriamiento evaporativo industrial. Diseñada específicamente para grandes instalaciones que requieren máximo rendimiento, eficiencia energética superior y operación continua en condiciones severas.',
     series: 'TBSI',
@@ -77,7 +79,6 @@ const products = [
     certifications: ['ISO 14001', 'ENERGY STAR', 'ASHRAE 62.1', 'NOM-020-ENER'],
     warranty: '5 años extendida',
     installation: 'Profesional especializada incluida',
-    priceRange: 'USD $35,000 - $85,000',
     technicalDocs: [
       { name: 'Ficha Técnica Completa', url: '/docs/tbsi-tech-sheet.pdf' },
       { name: 'Manual de Instalación', url: '/docs/tbsi-installation.pdf' },
@@ -136,7 +137,6 @@ const products = [
     certifications: ['ISO 9001', 'ENERGY STAR', 'LEED Platinum', 'FDA Compliant'],
     warranty: '3 años estándar + 2 años opcional',
     installation: 'Simplificada con soporte técnico',
-    priceRange: 'USD $25,000 - $65,000',
     technicalDocs: [
       { name: 'Especificaciones Técnicas', url: '/docs/exs-specs.pdf' },
       { name: 'Guía de Configuración', url: '/docs/exs-config.pdf' },
@@ -196,7 +196,6 @@ const products = [
     certifications: ['ENERGY STAR', 'CE Marking', 'ISO 9001', 'UL Listed'],
     warranty: '7 años extendida incluida',
     installation: 'Instalación rápida en 1 día',
-    priceRange: 'USD $15,000 - $45,000',
     technicalDocs: [
       { name: 'Guía Rápida', url: '/docs/icon-quick-guide.pdf' },
       { name: 'Manual de Usuario', url: '/docs/icon-manual.pdf' },
@@ -256,7 +255,6 @@ const products = [
     certifications: ['Por definir según aplicación', 'Validación FDA', 'Certificación ATEX', 'Normas Militares'],
     warranty: 'Hasta 10 años según proyecto',
     installation: 'Ingeniería completa e instalación especializada incluida',
-    priceRange: 'Cotización personalizada según proyecto',
     technicalDocs: [
       { name: 'Proceso de Ingeniería', url: '/docs/custom-engineering-process.pdf' },
       { name: 'Casos de Éxito', url: '/docs/custom-case-studies.pdf' },
@@ -285,8 +283,8 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: product.title,
-    description: `${product.summary} Especificaciones y cotización sin costo.`,
+    title: product.metaTitle || product.title,
+    description: product.metaDescription || `${product.summary} Especificaciones y cotización sin costo.`,
     openGraph: {
       title: product.title,
       description: product.summary,
@@ -369,17 +367,6 @@ export default async function ProductDetailPage({ params }) {
     },
     "image": product.images,
     "category": "Equipos de Climatización Industrial",
-    "offers": {
-      "@type": "Offer",
-      "availability": "https://schema.org/InStock",
-      "priceCurrency": "USD",
-      "priceRange": product.priceRange,
-      "seller": {
-        "@type": "Organization",
-        "name": "CG International",
-        "url": "https://www.breezair.com.mx"
-      }
-    }
   };
 
   const breadcrumbSchema = {
@@ -972,6 +959,7 @@ export default async function ProductDetailPage({ params }) {
 
       <RelatedLinks
         keys={[
+          ...(product.id === 'tbsi-series' ? ['producto-tbsi-580'] : []),
           'sector-naves-industriales',
           'sector-centros-de-distribucion',
           'sector-talleres-y-metalmecanica',

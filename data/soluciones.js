@@ -26,9 +26,9 @@ export const SECTORES = [
     eyebrow: 'Manufactura',
     subtitle:
       'Enfriar una nave de 5,000 m² con aire acondicionado convencional cuesta lo que cuesta una línea de producción entera. El enfriamiento evaporativo resuelve el confort térmico del personal con una fracción del consumo eléctrico.',
-    metaTitle: 'Climatización de naves industriales',
+    metaTitle: 'Aire para naves industriales y fábricas',
     metaDescription:
-      'Enfriamiento evaporativo para naves industriales y plantas de manufactura en México, con una fracción del consumo del aire acondicionado.',
+      'Climatización de naves industriales y fábricas en México con enfriamiento evaporativo: menos consumo eléctrico que el aire acondicionado. Cotiza sin costo.',
     keywords: [
       'climatización naves industriales',
       'enfriamiento naves industriales méxico',
@@ -134,13 +134,13 @@ export const SECTORES = [
     nav: 'Centros de distribución',
     linkTitle: 'Climatización de centros de distribución y almacenes',
     linkText: 'Confort térmico en naves logísticas con andenes en operación continua.',
-    h1: 'Climatización de centros de distribución, almacenes y naves logísticas',
+    h1: 'Climatización de bodegas, almacenes y centros de distribución',
     eyebrow: 'Logística',
     subtitle:
       'Un almacén es el peor escenario posible para el aire acondicionado: techos altos, superficie enorme y portones que se abren cientos de veces al día. Es, en cambio, el escenario ideal para el enfriamiento evaporativo.',
-    metaTitle: 'Climatización de centros de distribución',
+    metaTitle: 'Climatización de bodegas y almacenes',
     metaDescription:
-      'Enfriamiento evaporativo para centros de distribución y almacenes: confort en picking y andenes sin que los portones tiren la inversión.',
+      'Aire acondicionado industrial para bodegas, almacenes y CEDIS: confort en picking y andenes sin que los portones tiren la inversión. Cotiza sin costo.',
     keywords: [
       'climatización centros de distribución',
       'enfriar almacén industrial',

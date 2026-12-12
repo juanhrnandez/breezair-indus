@@ -20,9 +20,9 @@ const BASE = 'https://www.breezair.com.mx';
 const URL = `${BASE}/nom-015-stps-condiciones-termicas/`;
 
 export const metadata = {
-  title: 'NOM-015-STPS y calor en la planta',
+  title: 'NOM-015-STPS y TGBH: estrés térmico',
   description:
-    'Qué obliga la NOM-015-STPS-2001 sobre condiciones térmicas elevadas, cómo se evalúa el estrés térmico y qué cuenta como medida de control en una nave industrial.',
+    'NOM-015-STPS: qué obliga sobre condiciones térmicas elevadas, cómo se evalúa el estrés térmico con el TGBH y qué medidas de control aplicar en tu nave.',
   keywords: [
     'nom-015-stps-2001',
     'condiciones térmicas elevadas trabajo',

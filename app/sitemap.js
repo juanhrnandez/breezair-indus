@@ -93,6 +93,15 @@ export default function sitemap() {
     'custom-solutions'
   ]
   
+  const modelRoutes = [
+    {
+      url: `${baseUrl}/productos/tbsi-series/tbsi-580/`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+  ]
+
   const productRoutes = products.map((productId) => ({
     url: `${baseUrl}/productos/${productId}/`,
     lastModified: new Date(),
@@ -124,5 +133,5 @@ export default function sitemap() {
     priority: 0.8,
   }))
 
-  return [...staticRoutes, ...sectorRoutes, ...techRoutes, ...zonaRoutes, ...blogRoutes, ...productRoutes]
+  return [...staticRoutes, ...sectorRoutes, ...techRoutes, ...zonaRoutes, ...blogRoutes, ...productRoutes, ...modelRoutes]
 }
